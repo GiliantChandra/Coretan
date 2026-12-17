@@ -1,0 +1,11 @@
+node_modules
+dist
+*.log
+.DS_Store
+
+# Cloudflare
+.wrangler/
+.dev.vars
+
+# Pengaturan lokal Claude Code
+.claude/

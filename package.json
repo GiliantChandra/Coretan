@@ -1,0 +1,38 @@
+{
+  "name": "coretan",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Coretan: game latihan matematika dan hitung cepat, dengan battle online.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n web,server -c blue,magenta \"vite\" \"node --watch server/index.js --dev\"",
+    "dev:web": "vite",
+    "dev:server": "node --watch server/index.js --dev",
+    "build": "tsc -b && vite build",
+    "start": "node server/index.js",
+    "typecheck": "tsc -b",
+    "deploy": "npm run build && wrangler deploy",
+    "preview:cf": "npm run build && wrangler dev --port 8788"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/shantell-sans": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.4",
+    "wrangler": "^4.175.0"
+  }
+}

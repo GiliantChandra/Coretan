@@ -1,0 +1,570 @@
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/shantell-sans/full.css';
+@import 'tailwindcss';
+
+/*
+  Arah desain: papan tulis dan buku latihan.
+  Semua warna lewat token, supaya tema bisa diganti di Pengaturan.
+  Nilai di @theme hanya cadangan; tema aktif dipasang lewat atribut data-theme.
+*/
+@theme {
+  --color-paper: #1e2a26;
+  --color-card: #26352f;
+  --color-card-2: #2e3f38;
+  --color-line: #3a4e46;
+  --color-edge: #5f786d;
+  --color-shadow: #121a17;
+  --color-grid: rgba(233, 240, 230, 0.035);
+  --color-margin: transparent;
+  --color-ink: #ecf1e7;
+  --color-ink-2: #bccabe;
+  --color-pencil: #93a69b;
+  --color-redpen: #ff8e7e;
+  --color-hl-yellow: #f3d36b;
+  --color-hl-green: #8cd9a4;
+  --color-hl-pink: #f2a4c4;
+  --color-hl-blue: #8fc4ec;
+  --color-hl-orange: #f3b07a;
+  --color-note: #f1e2a0;
+  --color-on-hl: #1c2622;
+  --color-on-hl-2: #3d4c45;
+  /* warna data grafik (dicek dengan validator: aman untuk buta warna) */
+  --color-chart-a: #5a9be3;
+  --color-chart-b: #e8665a;
+
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Shantell Sans Variable', 'Comic Sans MS', cursive;
+}
+
+/* ---------- Tema ---------- */
+[data-theme='papan'] {
+  color-scheme: dark;
+  --color-paper: #1e2a26;
+  --color-card: #26352f;
+  --color-card-2: #2e3f38;
+  --color-line: #3a4e46;
+  --color-edge: #5f786d;
+  --color-shadow: #121a17;
+  --color-grid: rgba(233, 240, 230, 0.035);
+  --color-margin: transparent;
+  --color-ink: #ecf1e7;
+  --color-ink-2: #bccabe;
+  --color-pencil: #93a69b;
+  --color-redpen: #ff8e7e;
+  --color-hl-yellow: #f3d36b;
+  --color-hl-green: #8cd9a4;
+  --color-hl-pink: #f2a4c4;
+  --color-hl-blue: #8fc4ec;
+  --color-hl-orange: #f3b07a;
+  --color-note: #f1e2a0;
+  --color-on-hl: #1c2622;
+  --color-on-hl-2: #3d4c45;
+  --color-chart-a: #5a9be3;
+  --color-chart-b: #e8665a;
+  --hl-mix: 42%;
+  --tint: 24%;
+  --tint-base: #161a19;
+  --page-pl: 24px;
+}
+[data-theme='malam'] {
+  color-scheme: dark;
+  --color-paper: #161b2c;
+  --color-card: #1e2439;
+  --color-card-2: #262d46;
+  --color-line: #313a5b;
+  --color-edge: #58628f;
+  --color-shadow: #0c0f1b;
+  --color-grid: rgba(220, 226, 255, 0.035);
+  --color-margin: transparent;
+  --color-ink: #e8ebf7;
+  --color-ink-2: #b6bcd7;
+  --color-pencil: #8b93b5;
+  --color-redpen: #ff8a7f;
+  --color-hl-yellow: #f5d565;
+  --color-hl-green: #84dba9;
+  --color-hl-pink: #f5a0c8;
+  --color-hl-blue: #8cb9ff;
+  --color-hl-orange: #f7af77;
+  --color-note: #f3e19c;
+  --color-on-hl: #151a2b;
+  --color-on-hl-2: #3a4160;
+  --color-chart-a: #5a9be3;
+  --color-chart-b: #e8665a;
+  --hl-mix: 42%;
+  --tint: 24%;
+  --tint-base: #12141d;
+  --page-pl: 24px;
+}
+[data-theme='sage'] {
+  color-scheme: light;
+  --color-paper: #e2e8de;
+  --color-card: #edf1ea;
+  --color-card-2: #dfe6da;
+  --color-line: #c3cfbd;
+  --color-edge: #33463d;
+  --color-shadow: #33463d;
+  --color-grid: #d5ddcf;
+  --color-margin: transparent;
+  --color-ink: #20302a;
+  --color-ink-2: #48594f;
+  --color-pencil: #5f6f66;
+  --color-redpen: #c13c2d;
+  --color-hl-yellow: #f2d35a;
+  --color-hl-green: #7dd29b;
+  --color-hl-pink: #f29cc1;
+  --color-hl-blue: #86c2eb;
+  --color-hl-orange: #f2a967;
+  --color-note: #f5e7a6;
+  --color-on-hl: #20302a;
+  --color-on-hl-2: #3f5047;
+  --color-chart-a: #2f5fb3;
+  --color-chart-b: #c43d2e;
+  --hl-mix: 100%;
+  --tint: 34%;
+  --tint-base: #edf1ea;
+  --page-pl: 24px;
+}
+[data-theme='kertas'] {
+  color-scheme: light;
+  --color-paper: #f6f8fd;
+  --color-card: #ffffff;
+  --color-card-2: #eef3fc;
+  --color-line: #d3dcee;
+  --color-edge: #1b2a6b;
+  --color-shadow: #1b2a6b;
+  --color-grid: #dde6f4;
+  --color-margin: #f2a3a0;
+  --color-ink: #1b2a6b;
+  --color-ink-2: #46528a;
+  --color-pencil: #667089;
+  --color-redpen: #d7332a;
+  --color-hl-yellow: #ffe14d;
+  --color-hl-green: #5be39a;
+  --color-hl-pink: #ff8ac2;
+  --color-hl-blue: #7cc8ff;
+  --color-hl-orange: #ffb067;
+  --color-note: #fff1a8;
+  --color-on-hl: #1b2a6b;
+  --color-on-hl-2: #46528a;
+  --color-chart-a: #3556c7;
+  --color-chart-b: #d7332a;
+  --hl-mix: 100%;
+  --tint: 30%;
+  --tint-base: #ffffff;
+  --page-pl: 56px;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--color-paper);
+  }
+  body {
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100dvh;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  ::selection {
+    background: var(--color-hl-yellow);
+    color: var(--color-on-hl);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-hl-blue);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input {
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* Isi halaman. Garis margin merah hanya muncul di tema Kertas. */
+  .page {
+    position: relative;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px 64px var(--page-pl, 24px);
+    min-height: 100dvh;
+  }
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 36px;
+    width: 2px;
+    background: var(--color-margin);
+    pointer-events: none;
+  }
+  @media (max-width: 640px) {
+    .page {
+      padding: 0 16px 48px 16px;
+    }
+    [data-theme='kertas'] .page {
+      padding-left: 30px;
+    }
+    .page::before {
+      left: 16px;
+    }
+  }
+
+  /* Permukaan berwarna stabilo: teks di atasnya selalu gelap, di tema apa pun. */
+  .bg-hl-yellow,
+  .bg-hl-green,
+  .bg-hl-pink,
+  .bg-hl-blue,
+  .bg-hl-orange,
+  .btn-primary,
+  .note,
+  .on-hl {
+    --color-ink: var(--color-on-hl);
+    --color-ink-2: var(--color-on-hl-2);
+    --color-pencil: var(--color-on-hl-2);
+    color: var(--color-ink);
+  }
+
+  .display {
+    font-stretch: 115%;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  .numeral {
+    font-stretch: 110%;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .hand {
+    font-family: var(--font-hand);
+    font-variation-settings: 'INFM' 60, 'BNCE' 20;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.55rem 1.1rem;
+    border: 2px solid var(--color-edge);
+    border-radius: 10px;
+    background: var(--color-card);
+    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 1.1;
+    box-shadow: 3px 3px 0 var(--color-shadow);
+    transition:
+      transform 80ms ease,
+      box-shadow 80ms ease,
+      background-color 120ms ease;
+    user-select: none;
+  }
+  .btn:hover:not(:disabled) {
+    background-color: var(--color-card-2);
+  }
+  .btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--color-shadow);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    box-shadow: none;
+  }
+  .btn-primary {
+    background: var(--color-hl-yellow);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-hl-yellow) 86%, #ffffff);
+  }
+  .btn-lg {
+    min-height: 54px;
+    padding: 0.8rem 1.5rem;
+    font-size: 1.125rem;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.9rem;
+    box-shadow: 2px 2px 0 var(--color-shadow);
+  }
+  .link {
+    color: var(--color-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--color-hl-blue);
+  }
+  .link:hover {
+    text-decoration-color: var(--color-ink);
+  }
+
+  .key {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    border: 2px solid var(--color-edge);
+    border-radius: 12px;
+    background: var(--color-card);
+    color: var(--color-ink);
+    font-stretch: 110%;
+    font-weight: 750;
+    font-size: 1.5rem;
+    box-shadow: 0 3px 0 var(--color-shadow);
+    transition: transform 60ms ease, box-shadow 60ms ease;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .key:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--color-shadow);
+  }
+
+  /* Kertas tempel kecil */
+  .note {
+    background: var(--color-note);
+    box-shadow: 0 14px 22px -14px var(--color-shadow);
+    transform: rotate(-1.2deg);
+  }
+
+  .note input {
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--color-on-hl);
+  }
+
+  .sheet {
+    background: var(--color-card);
+    border: 2px solid var(--color-edge);
+    border-radius: 16px;
+  }
+
+  /* Kartu di beranda. Bayangan bawah membuatnya terasa seperti tombol. */
+  .card {
+    background: var(--color-card);
+    border: 2px solid var(--color-line);
+    border-radius: 18px;
+  }
+  .card-link {
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 0 var(--color-shadow);
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease,
+      border-color 120ms ease;
+  }
+  .card-link:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-edge);
+    box-shadow: 0 7px 0 var(--color-shadow);
+  }
+  .card-link:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--color-shadow);
+  }
+  .art-panel {
+    background: color-mix(in oklab, var(--tone, var(--color-hl-yellow)) var(--tint, 20%), var(--tint-base, var(--color-card)));
+    color: var(--color-ink);
+  }
+  .play-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 2px solid var(--color-edge);
+    background: var(--tone, var(--color-hl-yellow));
+    color: var(--color-on-hl);
+    box-shadow: 0 2px 0 var(--color-shadow);
+    transition: transform 120ms ease;
+  }
+  .card-link:hover .play-badge {
+    transform: scale(1.1);
+  }
+  .chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.3rem 0.9rem 0.3rem 0.7rem;
+    border: 2px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-card);
+    font-weight: 650;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+  .chip:hover {
+    border-color: var(--color-edge);
+    background: var(--color-card-2);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--tone, var(--color-hl-yellow)) var(--tint, 20%), var(--tint-base, var(--color-card)));
+    color: var(--color-ink-2);
+    font-weight: 650;
+    font-size: 0.8rem;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 2px dotted var(--color-line);
+    transform: translateY(-0.35em);
+  }
+
+  /* Coretan stabilo di belakang teks. Di tema gelap dibuat tembus pandang. */
+  .hl {
+    --hl-c: color-mix(in oklab, var(--hl, var(--color-hl-yellow)) var(--hl-mix, 100%), transparent);
+    background-image: linear-gradient(104deg, transparent 2%, var(--hl-c) 4%, var(--hl-c) 96%, transparent 98%);
+    background-repeat: no-repeat;
+    background-size: 100% 62%;
+    background-position: 0 70%;
+    padding: 0 0.15em;
+  }
+  .hl-swipe {
+    animation: swipe 260ms ease-out both;
+  }
+}
+
+@keyframes swipe {
+  from {
+    background-size: 0% 62%;
+  }
+  to {
+    background-size: 100% 62%;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.pen-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw var(--draw-ms, 420ms) ease-out forwards;
+  animation-delay: var(--draw-delay, 0ms);
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-9px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+.shake {
+  animation: shake 320ms ease-in-out;
+}
+
+@keyframes floatup {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -42px);
+  }
+}
+.float-up {
+  animation: floatup 700ms ease-out forwards;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pop {
+  animation: pop 260ms ease-out both;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes flashin {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.flash-in {
+  animation: flashin 90ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .pen-draw {
+    stroke-dashoffset: 0;
+  }
+}
